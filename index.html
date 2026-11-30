@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тілкөпір — аударма</title>
-<script src="https://js.puter.com/v2/"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -258,8 +257,9 @@ async function callAPI(messages){
 function parseJSON(x){const a=x.indexOf("{"),b=x.lastIndexOf("}");return JSON.parse(x.slice(a,b+1))}
 const puterOK=()=>!!window.puter?.ai;
 async function puterChat(messages){let r;try{r=await puter.ai.chat(messages,{model:"claude-sonnet-5-5"})}catch(e){r=await puter.ai.chat(messages)}return typeof r==="string"?r:(r?.message?.content?.[0]?.text??(typeof r?.message?.content==="string"?r.message.content:String(r)))}
-const gen=m=>(!apiKey&&puterOK())?puterChat(m):callAPI(m);
-const AI={ready:()=>!!(sample||puterOK()||apiKey),
+async function polli(messages){for(let i=0;i<4;i++){const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({model:"openai",messages})});if(r.status===429||r.status>=500){await new Promise(z=>setTimeout(z,3000*(i+1)));continue}const j=await r.json();if(!r.ok)throw {code:"api",message:j?.error?.message};return j?.choices?.[0]?.message?.content||""}throw {code:"busy"}}
+const gen=m=>apiKey?callAPI(m):puterOK()?puterChat(m):polli(m);
+const AI={ready:()=>true,
  async json(p){if(sample)return sample.json(p,{modelTier:"default",cache:false});return parseJSON(await gen([{role:"user",content:p+"\nRespond with the JSON only."}]))},
  async text(msgs,onText){if(sample){const r=await sample(msgs,{cache:false,tools,onText});return r.text}const tx=await gen(msgs);onText&&onText({text:tx});return tx}};
 async function ask(prompt){return AI.json(prompt)}
