@@ -333,7 +333,7 @@ Current settings: source ${S.src}, targets ${S.targets.join(",")}, style ${S.sty
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 applyTheme();render();
-(window.claude?.use?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;$("#keyBtn").hidden=!!s}).catch(()=>{});
+(window.claude?.use?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
 }
 </script>
 </body>
