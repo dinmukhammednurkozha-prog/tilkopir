@@ -1,0 +1,340 @@
+<div a="(">
+  {x}
+</div>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тілкөпір — аударма</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1ec,#151a18);--surf:light-dark(#fbfcfa,#1e2522);--surf2:light-dark(#e3e9e2,#27302c);
+--ink:light-dark(#1f2a26,#e6ece8);--mute:light-dark(#5d6b65,#9fb0a8);--line:light-dark(#d3dcd5,#34403b);
+--sage:light-dark(#5a8571,#8fbea8);--sageS:light-dark(#dce8e0,#24362e);--coral:light-dark(#d9825f,#f0ab8c);--coralS:light-dark(#f8e3d9,#3a2a23);
+--onSage:light-dark(#fff,#10201a);--shadow:light-dark(0 10px 30px -18px #2b4a3c55,0 10px 30px -18px #000a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h1{font-size:clamp(30px,4vw,46px);font-weight:800}h2{font-size:clamp(26px,3vw,36px);font-weight:800}h3{font-size:19px;font-weight:700}
+p{margin:0}.mute{color:var(--mute)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-weight:700}
+.btn:hover{background:var(--surf2)}.btn.pri{background:var(--sage);border-color:var(--sage);color:var(--onSage)}.btn.pri:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.55;cursor:wait}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:inherit}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}nav a{padding:10px 12px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600}nav a:hover{background:var(--surf2);color:var(--ink)}
+.seg{display:flex;background:var(--surf2);border-radius:12px;padding:3px}.seg button{min-height:38px;min-width:44px;border:0;background:none;border-radius:9px;font-weight:700;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:var(--shadow)}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}.intro p{max-width:60ch;margin-top:10px;font-size:17px}
+.desk{background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surf2)}
+.bar label{font-size:14px;color:var(--mute);font-weight:600}
+select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);padding:0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sageS);border-color:var(--sage);color:var(--ink)}
+.tg{display:flex;gap:6px;flex-wrap:wrap}.tg .chip[aria-pressed=true]{background:var(--coralS);border-color:var(--coral)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{padding:16px 18px;display:flex;flex-direction:column;gap:10px}.pane+.pane{border-inline-start:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:44px}
+textarea{width:100%;min-height:300px;resize:vertical;border:1px dashed transparent;border-radius:14px;background:var(--bg);padding:14px;font-size:16px;line-height:1.6}
+textarea:focus{border-color:var(--sage);outline:none}
+.drop{border-color:var(--coral)!important}
+.tabs{display:flex;gap:4px}.tabs button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;font-weight:700;color:var(--mute)}.tabs button[aria-selected=true]{background:var(--sageS);color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:14px}
+.status{font-size:14px;color:var(--mute);min-height:20px}
+.res{border-top:1px solid var(--line);padding:18px;display:none}.res.on{display:block}
+.res h3{margin-bottom:10px}.res ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.res li{background:var(--bg);border-radius:12px;padding:12px 14px;border-inline-start:4px solid var(--coral)}
+.res li.m{border-color:var(--sage)}.res b{font-weight:800}.res q{font-style:italic}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.card{text-align:start;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.card:hover{border-color:var(--sage)}.card[aria-pressed=true]{border-color:var(--sage);background:var(--sageS)}
+.card svg{width:34px;height:34px;color:var(--sage)}.card small{color:var(--mute)}
+.pro{background:var(--sageS)}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+.feat div{background:var(--surf);border-radius:18px;padding:20px}.feat h3{margin-bottom:6px}
+footer{padding:36px max(5vw,16px);color:var(--mute);font-size:14px;background:var(--surf);border-top:1px solid var(--line)}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.ft .logo{font-size:18px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 85% 0%,color-mix(in srgb,var(--coral) 16%,transparent),transparent 70%),radial-gradient(50vw 50vw at 0% 30%,color-mix(in srgb,var(--sage) 18%,transparent),transparent 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.01em}.hero h1 span{color:var(--sage)}
+.hero p{font-size:18px;margin-top:16px;max-width:52ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.cta .btn{min-height:52px;padding:0 24px;border-radius:14px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}.cta .btn.pri{color:var(--onSage)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.stats div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:10px 16px}.stats b{display:block;font-size:24px;font-weight:800;color:var(--sage)}.stats small{color:var(--mute)}
+.art{position:relative;aspect-ratio:1.1;max-height:440px;width:100%}.art svg{width:100%;height:100%;display:block}
+.float{animation:fl 6s ease-in-out infinite}.float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.modal{position:fixed;inset:0;z-index:40;background:#0006;display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.mbox{background:var(--surf);border-radius:20px;padding:24px;width:min(460px,100%);display:grid;gap:12px;box-shadow:0 30px 60px -20px #0008}
+.mbox input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.mbox .acts{justify-content:flex-end}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-height:320px}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:30;min-height:56px;padding:0 20px 0 14px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -10px #0006}
+.chat{position:fixed;inset-inline-end:20px;bottom:88px;z-index:31;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:var(--surf);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -20px #0007;display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--sage);color:var(--onSage)}.ch button{background:none;border:0;color:inherit;width:44px;height:44px;font-size:22px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;font-size:15px}.msg.u{align-self:flex-end;background:var(--sage);color:var(--onSage);border-end-end-radius:4px}.msg.a{align-self:flex-start;background:var(--surf2);border-end-start-radius:4px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.sugg button{font-size:13px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surf);padding:0 10px}
+.cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cf input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+@media(max-width:820px){.panes,.grid2{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-inline-start:0;border-top:1px solid var(--line)}textarea{min-height:200px}nav{display:none}}
+@media(max-width:600px){.hd{gap:8px}.seg button{min-width:40px}.logo{font-size:0;gap:0}.seg{margin-inline-start:auto}.fab span{display:none}.fab{padding:0 16px}.chat{inset-inline-end:12px;bottom:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--sage)"/><path d="M6 23c4-9 18-9 22 0" stroke="var(--onSage)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 23v-4M17 23v-6M24 23v-4" stroke="var(--onSage)" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="9" r="3" fill="var(--coral)"/></svg>Тілкөпір</a>
+  <nav><a href="#translate" data-i="nav1"></a><a href="#styles" data-i="nav2"></a><a href="#pro" data-i="nav3"></a></nav>
+  <div class="seg" id="uiLang" role="group" aria-label="Interface language"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
+  <button class="icon" id="theme" aria-label="Theme"></button>
+  <button class="icon" id="keyBtn" aria-label="AI settings" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1><span data-i="h1a"></span> <span data-i="h1b" style="color:inherit"></span></h1>
+    <p class="mute" data-i="lead"></p>
+    <div class="cta"><a class="btn pri" href="#translate" data-i="cta1"></a><a class="btn" href="#pro" data-i="cta2"></a></div>
+    <div class="stats"><div><b>3</b><small data-i="st1"></small></div><div><b>7</b><small data-i="st2"></small></div><div><b data-i="ai"></b><small data-i="st3"></small></div></div>
+  </div>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 440 400">
+    <defs><linearGradient id="gB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--sage)"/><stop offset="1" stop-color="var(--sage)" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="gW" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--sageS)"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></linearGradient></defs>
+    <circle cx="220" cy="190" r="170" fill="var(--sageS)"/><circle cx="340" cy="90" r="46" fill="var(--coralS)"/>
+    <rect x="40" y="270" width="360" height="90" rx="20" fill="url(#gW)"/>
+    <path d="M50 270 Q220 110 390 270" fill="none" stroke="url(#gB)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M40 272H400" stroke="var(--sage)" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="var(--sage)" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M100 272v-62M140 272v-92M180 272v-108M220 272v-112M260 272v-108M300 272v-92M340 272v-62"/></g>
+    <g class="float"><rect x="24" y="118" width="128" height="58" rx="18" fill="var(--surf)" stroke="var(--line)"/><path d="M60 176l-8 16 22-16" fill="var(--surf)"/><text x="88" y="153" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="22" fill="var(--ink)">Сәлем</text><text x="88" y="170" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" fill="var(--mute)">ҚАЗ</text></g>
+    <g class="float d2"><rect x="158" y="20" width="128" height="58" rx="18" fill="var(--sage)"/><path d="M210 78l12 16 6-16" fill="var(--sage)"/><text x="222" y="55" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="22" fill="var(--onSage)">Привет</text><text x="222" y="72" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" fill="var(--onSage)" opacity=".8">РУС</text></g>
+    <g class="float d3"><rect x="290" y="132" width="128" height="58" rx="18" fill="var(--coral)"/><path d="M370 190l8 16-22-16" fill="var(--coral)"/><text x="354" y="167" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="22" fill="#fff">Hello</text><text x="354" y="184" text-anchor="middle" font-family="Nunito, sans-serif" font-size="10" fill="#fff" opacity=".85">ENG</text></g>
+    <g transform="translate(196 300)"><rect width="48" height="48" rx="14" fill="var(--surf)" stroke="var(--line)"/><path d="M14 18h20M14 25h14M14 32h18" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="8" r="7" fill="var(--coral)"/></g>
+  </svg></div>
+</div></section>
+<section class="band" id="translate"><div class="wrap">
+  <div class="intro"><div><h2 data-i="h1"></h2></div></div>
+  <div class="desk">
+    <div class="bar">
+      <label for="src" data-i="from"></label><select id="src"></select>
+      <label data-i="to"></label><div class="tg" id="targets"></div>
+      <label for="styleSel" data-i="style"></label><select id="styleSel"></select>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <div class="ph"><h3 data-i="source"></h3>
+          <div class="acts"><label class="btn small" style="display:inline-flex;align-items:center"><span data-i="upload"></span><input type="file" id="file" accept=".txt,.md,.docx" hidden></label><button class="btn small" id="clear" data-i="clear"></button></div></div>
+        <textarea id="input" spellcheck="true"></textarea>
+        <div class="acts"><button class="btn pri" id="go" data-i="translate"></button><button class="btn" id="check" data-i="check"></button><span class="status" id="count"></span></div>
+      </div>
+      <div class="pane">
+        <div class="ph"><div class="tabs" id="outTabs" role="tablist"></div><div class="acts"><button class="btn small" id="copy" data-i="copy"></button></div></div>
+        <textarea id="output" data-ph="outPh"></textarea>
+        <div class="acts"><button class="btn" id="analyze" data-i="analyze"></button><span class="status" id="status" aria-live="polite"></span></div>
+      </div>
+    </div>
+    <div class="res" id="result" aria-live="polite"></div>
+  </div>
+  <p class="note" data-i="aiNote"></p>
+</div></section>
+
+<section class="band" id="styles"><div class="wrap">
+  <h2 data-i="stTitle"></h2><p class="mute" style="margin-top:10px;max-width:65ch" data-i="stLead"></p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band pro" id="pro"><div class="wrap">
+  <h2 data-i="proTitle"></h2><p class="mute" style="margin-top:10px;max-width:65ch" data-i="proLead"></p>
+  <div class="feat" id="feat"></div>
+</div></section>
+</main>
+<footer><div class="wrap ft"><span class="logo">Тілкөпір</span><span data-i="foot"></span></div></footer>
+<div class="modal" id="keyModal" role="dialog" aria-labelledby="keyT"><form class="mbox" id="keyForm">
+  <h3 id="keyT" data-i="keyTitle"></h3><p class="mute small" data-i="keyLead"></p>
+  <input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-...">
+  <p class="note" data-i="keyNote"></p>
+  <div class="acts"><button type="button" class="btn" id="keyCancel" data-i="cancel"></button><button class="btn pri" data-i="save"></button></div>
+</form></div>
+
+<button class="fab" id="fab" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3z" fill="#fff"/><circle cx="9" cy="10.5" r="1.4" fill="var(--coral)"/><circle cx="13" cy="10.5" r="1.4" fill="var(--coral)"/><circle cx="17" cy="10.5" r="1.4" fill="var(--coral)"/></svg><span data-i="asst"></span></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatT">
+  <div class="ch"><b id="chatT" data-i="asst"></b><button id="close" aria-label="Close">×</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg"></div>
+  <form class="cf" id="cf"><input id="ask" autocomplete="off"><button class="btn pri" data-i="send"></button></form>
+</div>
+
+<script>
+{
+const T={
+kk:{nav1:"Аудару",nav2:"Мәтін стильдері",nav3:"Аудармашыларға",h1:"Аударма үстелі",h1a:"Тілдер арасындағы",h1b:"сенімді көпір",cta1:"Аударуды бастау",cta2:"Аудармашыларға",st1:"тіл",st2:"мәтін стилі",st3:"көмекші",ai:"ЖИ",keyTitle:"ЖИ кілтін қосу",keyLead:"Бұл сайт GitHub Pages-та ашылғанда ЖИ функциялары үшін Anthropic API кілті керек.",keyNote:"Кілт тек сіздің браузеріңізде сақталады және тікелей api.anthropic.com-ға жіберіледі.",cancel:"Бас тарту",save:"Сақтау",needKey:"ЖИ үшін API кілтін енгізіңіз",lead:"Қазақ, орыс және ағылшын тілдері арасында мәтінді стиліне сай аударыңыз. Құжатты қателерге тексеріп, аударма әдістерін талдаңыз.",from:"Түпнұсқа тілі",to:"Аудару тілдері",style:"Стиль",source:"Түпнұсқа мәтін",upload:"Файл жүктеу",clear:"Тазалау",translate:"Аудару",check:"Қатені тексеру",copy:"Көшіру",copied:"Көшірілді",analyze:"Аударманы талдау",outPh:"Аударма осында шығады. Өз аудармаңызды да қоюға болады — талдау үшін.",inPh:"Мәтінді осында жазыңыз немесе файлды сүйреп әкеліңіз (.txt, .docx)…",chars:"таңба",working:"ЖИ жұмыс істеп жатыр…",done:"Дайын",noText:"Алдымен мәтін енгізіңіз",noTarget:"Кемінде бір аудару тілін таңдаңыз",noAI:"ЖИ бұл көріністе қолжетімсіз",err:"Қате орын алды, қайталап көріңіз",errTitle:"Табылған қателер",noErr:"Қате табылмады — мәтін таза.",anTitle:"Аударма талдауы",methods:"Аударма әдістері",devices:"Стилистикалық құралдар",styleFit:"Стильге сәйкестік",summary:"Қорытынды",fix:"Түзету",aiNote:"Аударма, тексеру және талдауды Claude жасайды. Маңызды заңдық құжаттарды маманға тексертіңіз.",stTitle:"Мәтін стильдері",stLead:"Стильді таңдаңыз — аударма терминологиясы, сөйлем құрылымы мен тоны соған бейімделеді.",proTitle:"Аудармашыларға арналған құралдар",proLead:"Тілкөпір тек аударып қоймайды — аударма қалай жасалғанын түсіндіреді.",foot:"© 2026 Тілкөпір · Қазақша · Русский · English",asst:"ЖИ көмекші",send:"Жіберу",askPh:"Сұрағыңызды жазыңыз…",hello:"Сәлем! Мен Тілкөпірдің көмекшісімін. Сайтты пайдалануға, стиль таңдауға, аударма теориясы бойынша сұрақтарға көмектесемін.",s1:"Заңгерлік құжатты қалай аударамын?",s2:"Модуляция деген не?",s3:"Ағылшыншаға аударуды орнат",open:"Ашу",
+f:[["Қатені тексеру","Орфография, грамматика, пунктуация және стильдік қателерді түсіндірмесімен және түзетуімен көрсетеді."],["Аударма әдістерін талдау","Транспозиция, модуляция, калька, эквиваленттік, генерализация, конкретизация, антонимдік аударма т.б. анықтайды."],["Стилистикалық құралдар","Метафора, эпитет, клише, номинативтік құрылымдар, терминдер — түпнұсқада қалай берілгені және аудармада қалай сақталғаны."],["Үш тілге бірден","Бір мәтінді бірнеше тілге қатар аударып, нұсқаларды салыстырыңыз."]]},
+ru:{nav1:"Перевод",nav2:"Стили текста",nav3:"Переводчикам",h1:"Рабочий стол перевода",h1a:"Надёжный мост",h1b:"между языками",cta1:"Начать перевод",cta2:"Переводчикам",st1:"языка",st2:"стилей текста",st3:"помощник",ai:"ИИ",keyTitle:"Подключить ИИ-ключ",keyLead:"Когда сайт открыт на GitHub Pages, для функций ИИ нужен ключ Anthropic API.",keyNote:"Ключ хранится только в вашем браузере и отправляется напрямую на api.anthropic.com.",cancel:"Отмена",save:"Сохранить",needKey:"Введите API-ключ для работы ИИ",lead:"Переводите тексты между казахским, русским и английским с учётом стиля. Проверяйте документы на ошибки и анализируйте приёмы перевода.",from:"Язык оригинала",to:"Перевести на",style:"Стиль",source:"Исходный текст",upload:"Загрузить файл",clear:"Очистить",translate:"Перевести",check:"Проверить ошибки",copy:"Копировать",copied:"Скопировано",analyze:"Анализ перевода",outPh:"Здесь появится перевод. Можно вставить и свой перевод — для анализа.",inPh:"Введите текст или перетащите файл (.txt, .docx)…",chars:"симв.",working:"ИИ работает…",done:"Готово",noText:"Сначала введите текст",noTarget:"Выберите хотя бы один язык перевода",noAI:"ИИ недоступен в этом просмотре",err:"Произошла ошибка, попробуйте ещё раз",errTitle:"Найденные ошибки",noErr:"Ошибок не найдено — текст чистый.",anTitle:"Анализ перевода",methods:"Приёмы перевода",devices:"Стилистические средства",styleFit:"Соответствие стилю",summary:"Итог",fix:"Исправление",aiNote:"Перевод, проверку и анализ выполняет Claude. Важные юридические документы стоит дополнительно проверить у специалиста.",stTitle:"Стили текста",stLead:"Выберите стиль — терминология, построение фраз и тон перевода подстроятся под него.",proTitle:"Инструменты для переводчиков",proLead:"Тілкөпір не просто переводит — он объясняет, как сделан перевод.",foot:"© 2026 Тілкөпір · Қазақша · Русский · English",asst:"ИИ-помощник",send:"Отправить",askPh:"Напишите вопрос…",hello:"Здравствуйте! Я помощник Тілкөпір. Помогу разобраться с сайтом, выбрать стиль и отвечу на вопросы по теории перевода.",s1:"Как перевести юридический документ?",s2:"Что такое модуляция?",s3:"Настрой перевод на английский",open:"Открыть",
+f:[["Проверка ошибок","Орфография, грамматика, пунктуация и стилистические недочёты — с пояснением и исправлением."],["Анализ приёмов перевода","Определяет транспозицию, модуляцию, кальку, эквиваленты, генерализацию, конкретизацию, антонимический перевод и др."],["Стилистические средства","Метафоры, эпитеты, клише, номинативные конструкции, термины — как они даны в оригинале и сохранены в переводе."],["Сразу на три языка","Переводите один текст на несколько языков и сравнивайте версии рядом."]]},
+en:{nav1:"Translate",nav2:"Text styles",nav3:"For translators",h1:"Translation desk",h1a:"A reliable bridge",h1b:"between languages",cta1:"Start translating",cta2:"For translators",st1:"languages",st2:"text styles",st3:"assistant",ai:"AI",keyTitle:"Connect an AI key",keyLead:"When the site runs on GitHub Pages, AI features need an Anthropic API key.",keyNote:"The key stays in your browser and is sent only to api.anthropic.com.",cancel:"Cancel",save:"Save",needKey:"Enter an API key to use AI",lead:"Translate between Kazakh, Russian and English with the right style. Check documents for errors and analyse translation techniques.",from:"Source language",to:"Translate into",style:"Style",source:"Source text",upload:"Upload file",clear:"Clear",translate:"Translate",check:"Check errors",copy:"Copy",copied:"Copied",analyze:"Analyse translation",outPh:"The translation appears here. You can also paste your own translation to analyse it.",inPh:"Type text here or drop a file (.txt, .docx)…",chars:"chars",working:"AI is working…",done:"Done",noText:"Enter some text first",noTarget:"Pick at least one target language",noAI:"AI is not available in this view",err:"Something went wrong, please try again",errTitle:"Errors found",noErr:"No errors found — the text is clean.",anTitle:"Translation analysis",methods:"Translation techniques",devices:"Stylistic devices",styleFit:"Style fit",summary:"Summary",fix:"Fix",aiNote:"Translation, checking and analysis are done by Claude. Have important legal documents reviewed by a specialist.",stTitle:"Text styles",stLead:"Choose a style — terminology, sentence structure and tone will follow it.",proTitle:"Tools for translators",proLead:"Тілкөпір doesn't just translate — it explains how the translation was made.",foot:"© 2026 Тілкөпір · Қазақша · Русский · English",asst:"AI assistant",send:"Send",askPh:"Type your question…",hello:"Hi! I'm the Тілкөпір assistant. I can help you use the site, choose a style, and answer translation-theory questions.",s1:"How do I translate a legal document?",s2:"What is modulation?",s3:"Set up translation into English",open:"Open",
+f:[["Error checking","Spelling, grammar, punctuation and style issues — each explained, with a fix."],["Technique analysis","Spots transposition, modulation, calque, equivalence, generalisation, concretisation, antonymic translation and more."],["Stylistic devices","Metaphors, epithets, clichés, nominal constructions, terms — how the source uses them and how the translation keeps them."],["All three at once","Translate one text into several languages and compare the versions side by side."]]}};
+const LN={kk:{kk:"Қазақша",ru:"Орысша",en:"Ағылшынша"},ru:{kk:"Казахский",ru:"Русский",en:"Английский"},en:{kk:"Kazakh",ru:"Russian",en:"English"}};
+const ST=[
+{id:"legal",en:"legal",n:{kk:"Заңгерлік",ru:"Юридический",en:"Legal"},d:{kk:"Келісімшарттар, заңдар, сенімхаттар. Терминдердің дәлдігі, бірізділік.",ru:"Договоры, законы, доверенности. Точность терминов, единообразие.",en:"Contracts, laws, powers of attorney. Precise, consistent terms."},p:"M7 4h10v16H7zM10 9h4M10 13h4M10 17h2"},
+{id:"official",en:"official business",n:{kk:"Ресми-іскери",ru:"Официально-деловой",en:"Official business"},d:{kk:"Хаттар, өтініштер, бұйрықтар, анықтамалар.",ru:"Письма, заявления, приказы, справки.",en:"Letters, applications, orders, certificates."},p:"M4 7h16v11H4zM4 7l8 6 8-6"},
+{id:"scientific",en:"scientific/academic",n:{kk:"Ғылыми",ru:"Научный",en:"Scientific"},d:{kk:"Мақалалар, рефераттар, диссертациялар. Объективтілік, терминология.",ru:"Статьи, рефераты, диссертации. Объективность, терминология.",en:"Papers, abstracts, theses. Objective tone, terminology."},p:"M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"},
+{id:"technical",en:"technical",n:{kk:"Техникалық",ru:"Технический",en:"Technical"},d:{kk:"Нұсқаулықтар, сипаттамалар, IT мәтіндер.",ru:"Инструкции, спецификации, IT-тексты.",en:"Manuals, specifications, IT texts."},p:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"},
+{id:"journalistic",en:"journalistic/publicistic",n:{kk:"Публицистикалық",ru:"Публицистический",en:"Journalistic"},d:{kk:"Жаңалықтар, мақалалар, сұхбаттар. Әсерлі әрі түсінікті.",ru:"Новости, статьи, интервью. Выразительно и понятно.",en:"News, articles, interviews. Vivid and clear."},p:"M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"},
+{id:"literary",en:"literary/artistic",n:{kk:"Көркем",ru:"Художественный",en:"Literary"},d:{kk:"Әңгімелер, өлеңдер, проза. Бейнелілік пен ырғақты сақтау.",ru:"Рассказы, стихи, проза. Сохранение образности и ритма.",en:"Stories, poems, prose. Keeps imagery and rhythm."},p:"M5 19c3-1 5-5 6-9l4-6 3 2-4 6c-3 2-6 5-9 7zM5 19l3-3"},
+{id:"colloquial",en:"conversational",n:{kk:"Ауызекі",ru:"Разговорный",en:"Conversational"},d:{kk:"Хат-хабар, чаттар, күнделікті сөйлеу.",ru:"Переписка, чаты, повседневная речь.",en:"Messages, chats, everyday speech."},p:"M4 6h12v8H9l-4 3v-3H4zM16 9h4v8h-1v3l-3-3h-4"}];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const S={ui:store.get("tk-ui")||"kk",src:"kk",targets:["ru","en"],style:"legal",out:{},tab:null,theme:store.get("tk-theme")||""};
+const t=k=>T[S.ui][k];
+let sample=null;
+
+function applyTheme(){const r=document.documentElement;if(S.theme)r.dataset.theme=S.theme;else delete r.dataset.theme;
+ const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+ $("#theme").innerHTML=dark?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';}
+$("#theme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;S.theme=dark?"light":"dark";store.set("tk-theme",S.theme);applyTheme()};
+
+function render(){
+ document.documentElement.lang=S.ui;
+ $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("#input").placeholder=t("inPh");$("#output").placeholder=t("outPh");$("#ask").placeholder=t("askPh");
+ $$("#uiLang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.ui));
+ $("#src").innerHTML=["kk","ru","en"].map(l=>`<option value="${l}" ${l===S.src?"selected":""}>${LN[S.ui][l]}</option>`).join("");
+ $("#targets").innerHTML=["kk","ru","en"].filter(l=>l!==S.src).map(l=>`<button class="chip" data-t="${l}" aria-pressed="${S.targets.includes(l)}">${LN[S.ui][l]}</button>`).join("");
+ $("#styleSel").innerHTML=ST.map(s=>`<option value="${s.id}" ${s.id===S.style?"selected":""}>${s.n[S.ui]}</option>`).join("");
+ $("#cards").innerHTML=ST.map(s=>`<button class="card" data-s="${s.id}" aria-pressed="${s.id===S.style}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${s.p}"/></svg><h3>${s.n[S.ui]}</h3><small>${s.d[S.ui]}</small></button>`).join("");
+ $("#feat").innerHTML=t("f").map(([a,b])=>`<div><h3>${a}</h3><p class="mute">${b}</p></div>`).join("");
+ $("#sugg").innerHTML=["s1","s2","s3"].map(k=>`<button>${esc(t(k))}</button>`).join("");
+ renderTabs();count();
+ if(!$("#msgs").children.length||$("#msgs").dataset.fresh)resetChat();
+}
+function renderTabs(){const ls=Object.keys(S.out);if(!ls.includes(S.tab))S.tab=ls[0]||null;
+ $("#outTabs").innerHTML=ls.map(l=>`<button role="tab" data-tab="${l}" aria-selected="${l===S.tab}">${LN[S.ui][l]}</button>`).join("");
+ $("#output").value=S.tab?S.out[S.tab]:$("#output").value;}
+function count(){$("#count").textContent=$("#input").value.length+" "+t("chars")}
+const status=(m)=>$("#status").textContent=m||"";
+
+$("#uiLang").onclick=e=>{const l=e.target.closest("button")?.dataset.l;if(l){S.ui=l;store.set("tk-ui",l);render()}};
+$("#src").onchange=e=>{S.src=e.target.value;S.targets=S.targets.filter(l=>l!==S.src);if(!S.targets.length)S.targets=["kk","ru","en"].filter(l=>l!==S.src);render()};
+$("#targets").onclick=e=>{const l=e.target.closest("[data-t]")?.dataset.t;if(!l)return;S.targets=S.targets.includes(l)?S.targets.filter(x=>x!==l):[...S.targets,l];render()};
+$("#styleSel").onchange=e=>{S.style=e.target.value;render()};
+$("#cards").onclick=e=>{const s=e.target.closest("[data-s]")?.dataset.s;if(s){S.style=s;render();location.hash="";$("#translate").scrollIntoView()}};
+$("#outTabs").onclick=e=>{const l=e.target.closest("[data-tab]")?.dataset.tab;if(l){if(S.tab)S.out[S.tab]=$("#output").value;S.tab=l;renderTabs()}};
+$("#output").oninput=()=>{if(S.tab)S.out[S.tab]=$("#output").value};
+$("#input").oninput=count;
+$("#clear").onclick=()=>{$("#input").value="";S.out={};$("#output").value="";$("#result").className="res";renderTabs();count()};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#output").value);status(t("copied"))}catch(e){$("#output").select()}};
+
+async function readFile(f){
+ if(/\.docx$/i.test(f.name)){
+  if(!window.mammoth)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value;}
+ return await f.text();}
+async function loadFile(f){if(!f)return;try{$("#input").value=await readFile(f);count()}catch(e){status(t("err"))}}
+$("#file").onchange=e=>loadFile(e.target.files[0]);
+const inp=$("#input");
+inp.addEventListener("dragover",e=>{e.preventDefault();inp.classList.add("drop")});
+inp.addEventListener("dragleave",()=>inp.classList.remove("drop"));
+inp.addEventListener("drop",e=>{e.preventDefault();inp.classList.remove("drop");loadFile(e.dataTransfer.files[0])});
+
+const styleOf=()=>ST.find(s=>s.id===S.style);
+const uiName={kk:"Kazakh",ru:"Russian",en:"English"};
+function busy(on){["#go","#check","#analyze"].forEach(s=>$(s).disabled=on);if(on)status(t("working"))}
+function need(){if(!AI.ready()){status(t("needKey"));openKey(true);return false}if(!$("#input").value.trim()){status(t("noText"));return false}return true}
+let apiKey=store.get("tk-key")||"";
+async function callAPI(messages){
+ const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:8000,messages})});
+ const j=await r.json();if(!r.ok)throw {code:"api",message:j?.error?.message};return (j.content||[]).map(c=>c.text||"").join("")}
+function parseJSON(x){const a=x.indexOf("{"),b=x.lastIndexOf("}");return JSON.parse(x.slice(a,b+1))}
+const AI={ready:()=>!!(sample||apiKey),
+ async json(p){if(sample)return sample.json(p,{modelTier:"default",cache:false});return parseJSON(await callAPI([{role:"user",content:p+"\nRespond with the JSON only."}]))},
+ async text(msgs,onText){if(sample){const r=await sample(msgs,{cache:false,tools,onText});return r.text}const tx=await callAPI(msgs);onText&&onText({text:tx});return tx}};
+async function ask(prompt){return AI.json(prompt)}
+const km=$("#keyModal");const openKey=v=>{km.classList.toggle("on",v);if(v){$("#keyIn").value=apiKey;$("#keyIn").focus()}};
+$("#keyBtn").onclick=()=>openKey(true);$("#keyCancel").onclick=()=>openKey(false);
+$("#keyForm").onsubmit=e=>{e.preventDefault();apiKey=$("#keyIn").value.trim();store.set("tk-key",apiKey);openKey(false);status("")};
+
+$("#go").onclick=async()=>{
+ if(!need())return;if(!S.targets.length){status(t("noTarget"));return}
+ busy(true);const st=styleOf();
+ try{const r=await ask(`You are a professional translator between Kazakh, Russian and English.
+Translate the source text from ${uiName[S.src]} into: ${S.targets.map(l=>uiName[l]+" (key \""+l+"\")").join(", ")}.
+Functional style: ${st.en} (${st.d.en}). Use the terminology, register, set phrases and sentence structure that are standard for this style in each target language. Kazakh must use correct modern Cyrillic Kazakh orthography. Keep paragraph breaks, numbering and formatting. Do not add comments.
+Return ONLY a JSON object whose keys are exactly ${JSON.stringify(S.targets)} and whose values are the full translations.
+
+SOURCE TEXT:
+"""${$("#input").value}"""`);
+  S.out={};S.targets.forEach(l=>{if(typeof r?.[l]==="string")S.out[l]=r[l]});S.tab=S.targets[0];renderTabs();status(t("done"));
+ }catch(e){status(e?.code==="not_granted"?t("noAI"):t("err"))}finally{busy(false)}};
+
+$("#check").onclick=async()=>{
+ if(!need())return;busy(true);
+ try{const r=await ask(`You are an expert proofreader of ${uiName[S.src]} texts, style: ${styleOf().en}.
+Find spelling, grammar, punctuation, terminology and style errors in the text below. Write explanations in ${uiName[S.ui]}.
+Return ONLY JSON: {"errors":[{"fragment":"exact wrong fragment","type":"short error type","explanation":"why it is wrong","fix":"corrected fragment"}],"summary":"one or two sentences overall"}
+TEXT:
+"""${$("#input").value}"""`);
+  const er=Array.isArray(r?.errors)?r.errors:[];
+  $("#result").innerHTML=`<h3>${esc(t("errTitle"))} (${er.length})</h3>`+(er.length?`<ul>${er.map(x=>`<li><b>${esc(x.type)}:</b> <q>${esc(x.fragment)}</q> → <b>${esc(x.fix)}</b><br><span class="mute">${esc(x.explanation)}</span></li>`).join("")}</ul>`:`<p>${esc(t("noErr"))}</p>`)+(r?.summary?`<p class="note">${esc(r.summary)}</p>`:"");
+  $("#result").className="res on";status(t("done"));
+ }catch(e){status(e?.code==="not_granted"?t("noAI"):t("err"))}finally{busy(false)}};
+
+$("#analyze").onclick=async()=>{
+ if(!need())return;const tr=$("#output").value.trim();if(!tr){status(t("noText"));return}
+ const tl=S.tab||S.targets[0];busy(true);
+ try{const r=await ask(`You are a professor of translation studies. Analyse how the ${uiName[S.src]} source text was translated into ${uiName[tl]}. Intended style: ${styleOf().en}.
+Identify translation techniques (e.g. transposition, modulation, calque, loan translation, transcription/transliteration, equivalence, adaptation, generalisation, concretisation, addition, omission, antonymic translation, compensation, descriptive translation) and stylistic devices (metaphor, epithet, metonymy, clichés, nominal constructions, terms, passive voice, archaisms, etc.), how they were rendered.
+Write all explanations in ${uiName[S.ui]}; quote fragments in their original languages.
+Return ONLY JSON: {"methods":[{"name":"","source":"source fragment","target":"translated fragment","comment":""}],"devices":[{"name":"","example":"","comment":""}],"style_fit":"how well the translation fits the style","summary":"overall assessment and suggestions"}
+SOURCE:
+"""${$("#input").value}"""
+TRANSLATION:
+"""${tr}"""`);
+  const m=Array.isArray(r?.methods)?r.methods:[],d=Array.isArray(r?.devices)?r.devices:[];
+  $("#result").innerHTML=`<h3>${esc(t("anTitle"))}</h3><div class="grid2"><div><p class="mute" style="margin-bottom:8px"><b>${esc(t("methods"))}</b></p><ul>${m.map(x=>`<li class="m"><b>${esc(x.name)}</b><br><q>${esc(x.source)}</q> → <q>${esc(x.target)}</q><br><span class="mute">${esc(x.comment)}</span></li>`).join("")}</ul></div><div><p class="mute" style="margin-bottom:8px"><b>${esc(t("devices"))}</b></p><ul>${d.map(x=>`<li><b>${esc(x.name)}</b><br><q>${esc(x.example)}</q><br><span class="mute">${esc(x.comment)}</span></li>`).join("")}</ul></div></div>`+
+   (r?.style_fit?`<p style="margin-top:14px"><b>${esc(t("styleFit"))}:</b> ${esc(r.style_fit)}</p>`:"")+(r?.summary?`<p style="margin-top:8px"><b>${esc(t("summary"))}:</b> ${esc(r.summary)}</p>`:"");
+  $("#result").className="res on";status(t("done"));
+ }catch(e){status(e?.code==="not_granted"?t("noAI"):t("err"))}finally{busy(false)}};
+
+let hist=[];
+function bubble(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e9;return d}
+function resetChat(){$("#msgs").innerHTML="";hist=[];bubble("assistant",t("hello"));$("#msgs").dataset.fresh="1"}
+const open=v=>{$("#chat").classList.toggle("on",v);$("#fab").setAttribute("aria-expanded",v);if(v)$("#ask").focus()};
+$("#fab").onclick=()=>open(!$("#chat").classList.contains("on"));$("#close").onclick=()=>open(false);
+const tools=[
+{name:"set_style",description:"Select the text style on the site. Allowed ids: "+ST.map(s=>s.id).join(", "),inputSchema:{type:"object",properties:{style:{type:"string"}},required:["style"]},execute:({style})=>{if(!ST.some(s=>s.id===style))throw new Error("unknown style");S.style=style;render();return {ok:true}}},
+{name:"set_languages",description:"Set the source language and target languages (codes kk, ru, en).",inputSchema:{type:"object",properties:{source:{type:"string"},targets:{type:"array",items:{type:"string"}}},required:["source","targets"]},execute:({source,targets})=>{if(!["kk","ru","en"].includes(source))throw new Error("bad source");S.src=source;S.targets=(targets||[]).filter(l=>["kk","ru","en"].includes(l)&&l!==source);render();return {ok:true,targets:S.targets}}},
+{name:"go_to_section",description:"Scroll the page to a section: translate, styles, pro.",inputSchema:{type:"object",properties:{section:{type:"string"}},required:["section"]},execute:({section})=>{const el=document.getElementById(section);if(!el)throw new Error("no section");el.scrollIntoView();return {ok:true}}},
+{name:"read_source_text",description:"Read the text currently in the source box (first 4000 chars).",execute:()=>({text:$("#input").value.slice(0,4000)})}];
+$("#sugg").onclick=e=>{const b=e.target.closest("button");if(b){$("#ask").value=b.textContent;$("#cf").requestSubmit()}};
+$("#cf").onsubmit=async e=>{e.preventDefault();const q=$("#ask").value.trim();if(!q)return;$("#ask").value="";delete $("#msgs").dataset.fresh;
+ bubble("user",q);if(!AI.ready()){bubble("assistant",t("needKey"));openKey(true);return}
+ hist.push({role:"user",content:q});const out=bubble("assistant","…");
+ const sys=`[Context for the assistant] You are the friendly AI assistant of "Тілкөпір", a translation website for ordinary users and professional translators. Reply in the language the user writes in (Kazakh, Russian or English); the interface is currently ${uiName[S.ui]}. Be concise.
+Site features: interface in KZ/RU/EN with a light/dark theme button; translation desk (source language, one or more target languages, a text style, upload .txt/.docx or drag a file, "Translate"); "Check errors" proofreads the source text; "Analyse translation" lists translation techniques and stylistic devices for the active target tab (users may paste their own translation there); Text styles section: ${ST.map(s=>s.id+" = "+s.n.en).join(", ")}; For translators section. You can change settings with tools when the user asks. You also answer questions on translation theory (techniques, styles, terminology, Kazakh/Russian/English grammar).
+Current settings: source ${S.src}, targets ${S.targets.join(",")}, style ${S.style}.
+[User message follows]`;
+ const msgs=hist.map((m,i)=>i===hist.length-1?{role:"user",content:sys+"\n"+m.content}:m);
+ try{const tx=await AI.text(msgs,({text})=>{out.textContent=text;$("#msgs").scrollTop=1e9});out.textContent=tx;hist.push({role:"assistant",content:tx})}
+ catch(err){out.textContent=err?.code==="not_granted"?t("noAI"):t("err");hist.pop()}};
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+applyTheme();render();
+if(!window.claude?.use)$("#keyBtn").hidden=false;
+(window.claude?.use?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;$("#keyBtn").hidden=!!s}).catch(()=>{});
+}
+</script>
+</body>
+</html>
