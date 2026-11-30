@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тілкөпір — аударма</title>
+<script src="https://js.puter.com/v2/"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -249,15 +250,18 @@ inp.addEventListener("drop",e=>{e.preventDefault();inp.classList.remove("drop");
 const styleOf=()=>ST.find(s=>s.id===S.style);
 const uiName={kk:"Kazakh",ru:"Russian",en:"English"};
 function busy(on){["#go","#check","#analyze"].forEach(s=>$(s).disabled=on);if(on)status(t("working"))}
-function need(){if(!AI.ready()){status(t("needKey"));openKey(true);return false}if(!$("#input").value.trim()){status(t("noText"));return false}return true}
+function need(){if(!AI.ready()){status(t("err"));return false}if(!$("#input").value.trim()){status(t("noText"));return false}return true}
 let apiKey=store.get("tk-key")||"";
 async function callAPI(messages){
  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:8000,messages})});
  const j=await r.json();if(!r.ok)throw {code:"api",message:j?.error?.message};return (j.content||[]).map(c=>c.text||"").join("")}
 function parseJSON(x){const a=x.indexOf("{"),b=x.lastIndexOf("}");return JSON.parse(x.slice(a,b+1))}
-const AI={ready:()=>!!(sample||apiKey),
- async json(p){if(sample)return sample.json(p,{modelTier:"default",cache:false});return parseJSON(await callAPI([{role:"user",content:p+"\nRespond with the JSON only."}]))},
- async text(msgs,onText){if(sample){const r=await sample(msgs,{cache:false,tools,onText});return r.text}const tx=await callAPI(msgs);onText&&onText({text:tx});return tx}};
+const puterOK=()=>!!window.puter?.ai;
+async function puterChat(messages){let r;try{r=await puter.ai.chat(messages,{model:"claude-sonnet-5-5"})}catch(e){r=await puter.ai.chat(messages)}return typeof r==="string"?r:(r?.message?.content?.[0]?.text??(typeof r?.message?.content==="string"?r.message.content:String(r)))}
+const gen=m=>(!apiKey&&puterOK())?puterChat(m):callAPI(m);
+const AI={ready:()=>!!(sample||puterOK()||apiKey),
+ async json(p){if(sample)return sample.json(p,{modelTier:"default",cache:false});return parseJSON(await gen([{role:"user",content:p+"\nRespond with the JSON only."}]))},
+ async text(msgs,onText){if(sample){const r=await sample(msgs,{cache:false,tools,onText});return r.text}const tx=await gen(msgs);onText&&onText({text:tx});return tx}};
 async function ask(prompt){return AI.json(prompt)}
 const km=$("#keyModal");const openKey=v=>{km.classList.toggle("on",v);if(v){$("#keyIn").value=apiKey;$("#keyIn").focus()}};
 $("#keyBtn").onclick=()=>openKey(true);$("#keyCancel").onclick=()=>openKey(false);
@@ -317,7 +321,7 @@ const tools=[
 {name:"read_source_text",description:"Read the text currently in the source box (first 4000 chars).",execute:()=>({text:$("#input").value.slice(0,4000)})}];
 $("#sugg").onclick=e=>{const b=e.target.closest("button");if(b){$("#ask").value=b.textContent;$("#cf").requestSubmit()}};
 $("#cf").onsubmit=async e=>{e.preventDefault();const q=$("#ask").value.trim();if(!q)return;$("#ask").value="";delete $("#msgs").dataset.fresh;
- bubble("user",q);if(!AI.ready()){bubble("assistant",t("needKey"));openKey(true);return}
+ bubble("user",q);if(!AI.ready()){bubble("assistant",t("err"));return}
  hist.push({role:"user",content:q});const out=bubble("assistant","…");
  const sys=`[Context for the assistant] You are the friendly AI assistant of "Тілкөпір", a translation website for ordinary users and professional translators. Reply in the language the user writes in (Kazakh, Russian or English); the interface is currently ${uiName[S.ui]}. Be concise.
 Site features: interface in KZ/RU/EN with a light/dark theme button; translation desk (source language, one or more target languages, a text style, upload .txt/.docx or drag a file, "Translate"); "Check errors" proofreads the source text; "Analyse translation" lists translation techniques and stylistic devices for the active target tab (users may paste their own translation there); Text styles section: ${ST.map(s=>s.id+" = "+s.n.en).join(", ")}; For translators section. You can change settings with tools when the user asks. You also answer questions on translation theory (techniques, styles, terminology, Kazakh/Russian/English grammar).
@@ -329,7 +333,6 @@ Current settings: source ${S.src}, targets ${S.targets.join(",")}, style ${S.sty
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 applyTheme();render();
-if(!window.claude?.use)$("#keyBtn").hidden=false;
 (window.claude?.use?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s;$("#keyBtn").hidden=!!s}).catch(()=>{});
 }
 </script>
