@@ -272,14 +272,9 @@ $("#keyForm").onsubmit=e=>{e.preventDefault();apiKey=$("#keyIn").value.trim();st
 $("#go").onclick=async()=>{
  if(!need())return;if(!S.targets.length){status(t("noTarget"));return}
  busy(true);const st=styleOf();
- try{const one=async(tl)=>{const p=`You are a professional translator between Kazakh, Russian and English.
-Translate the source text from ${uiName[S.src]} into ${uiName[tl]}.
-Functional style: ${st.en} (${st.d.en}). Use the terminology, register, set phrases and sentence structure that are standard for this style. Kazakh must use correct modern Cyrillic Kazakh orthography. Keep paragraph breaks, numbering, blanks and formatting.
-Output ONLY the translation, with no comments, quotes or headings.
-
-SOURCE TEXT:
-"""${$("#input").value}"""`;return (await AI.text([{role:"user",content:p}])).trim()};
-  S.out={};for(const l of S.targets){S.out[l]=await one(l);if(!S.tab)S.tab=l;renderTabs()}S.tab=S.targets[0];renderTabs();status(t("done"));
+ try{const chunk=(x,max=900)=>{const out=[];let cur="";const push=()=>{if(cur)out.push(cur);cur=""};for(let ln of x.split("\n")){while(ln.length>max){const c=Math.max(ln.lastIndexOf(". ",max),ln.lastIndexOf("; ",max),ln.lastIndexOf(", ",max));const at=c>200?c+1:max;push();out.push(ln.slice(0,at));ln=ln.slice(at).trimStart()}if(cur&&cur.length+ln.length+1>max)push();cur=cur?cur+"\n"+ln:ln}push();return out.length?out:[""]};
+ const one=async(tl)=>{const parts=chunk($("#input").value);const res=[];for(let k=0;k<parts.length;k++){status(t("working")+" "+(k+1)+"/"+parts.length+" · "+LN[S.ui][tl]);const p=`You are a professional translator between Kazakh, Russian and English.\nTranslate the text below from ${uiName[S.src]} into ${uiName[tl]}. It is part ${k+1} of ${parts.length} of one document: translate this part completely and only this part.\nFunctional style: ${st.en} (${st.d.en}). Use the terminology, register, set phrases and sentence structure that are standard for this style. Kazakh must use correct modern Cyrillic Kazakh orthography. Keep line breaks, numbering, blanks and formatting.\nOutput ONLY the translation, with no comments, quotes or headings.\n\nTEXT:\n"""${parts[k]}"""`;res.push((await AI.text([{role:"user",content:p}])).trim());S.out[tl]=res.join("\n");S.tab=tl;renderTabs()}return res.join("\n")};
+  S.out={};for(const l of S.targets){S.out[l]=await one(l);renderTabs()}S.tab=S.targets[0];renderTabs();status(t("done"));
  }catch(e){status(e?.code==="not_granted"?t("noAI"):t("err"))}finally{busy(false)}};
 
 $("#check").onclick=async()=>{
