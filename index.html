@@ -259,7 +259,7 @@ function parseJSON(x){x=x.slice(Math.max(0,x.indexOf("{")));try{return JSON.pars
  if(cut<0)throw new Error("bad json");let y=x.slice(0,cut+1);for(let k=snap.length-1;k>=0;k--)y+=snap[k]==="{"?"}":"]";return JSON.parse(y)}
 const puterOK=()=>!!window.puter?.ai;
 async function puterChat(messages){let r;try{r=await puter.ai.chat(messages,{model:"claude-sonnet-5-5"})}catch(e){r=await puter.ai.chat(messages)}return typeof r==="string"?r:(r?.message?.content?.[0]?.text??(typeof r?.message?.content==="string"?r.message.content:String(r)))}
-async function polli(messages){const prev=$("#status").textContent;for(let i=0;i<12;i++){const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({model:"openai",messages})});if(r.status===402||r.status===429||r.status>=500){let w=i?10:5;try{const m=(await r.text()).match(/after (\d+)\s*s/i);if(m)w=+m[1]+1}catch(e){}for(let q=w;q>0;q--){status(prev+" · ⏳ "+q+" s");await new Promise(z=>setTimeout(z,1000))}status(prev);continue}const j=await r.json();if(!r.ok)throw {code:"api",message:j?.error?.message};return j?.choices?.[0]?.message?.content||""}throw {code:"busy"}}
+async function polli(messages){const prev=$("#status").textContent;for(let i=0;i<12;i++){const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({model:"openai",messages})});if(r.status===402||r.status===429||r.status>=500){let w=i?10:5;try{const m=(await r.text()).match(/after (\d+)\s*s/i);if(m)w=+m[1]+1}catch(e){}for(let q=w;q>0;q--){status(prev+" · ⏳ "+q+" s");if(window.__waitEl)window.__waitEl.textContent="⏳ "+q+" s…";await new Promise(z=>setTimeout(z,1000))}status(prev);continue}const j=await r.json();if(!r.ok)throw {code:"api",message:j?.error?.message};return j?.choices?.[0]?.message?.content||""}throw {code:"busy"}}
 const gen=m=>apiKey?callAPI(m):puterOK()?puterChat(m):polli(m);
 const AI={ready:()=>true,
  async json(p){if(sample)return sample.json(p,{modelTier:"default",cache:false});return parseJSON(await gen([{role:"user",content:p+"\nRespond with the JSON only."}]))},
@@ -306,6 +306,7 @@ TRANSLATION:
   $("#result").className="res on";status(t("done"));
  }catch(e){status(e?.code==="not_granted"?t("noAI"):t("err"))}finally{busy(false)}};
 
+const md=x=>esc(x).replace(/^#{1,6}\s*(.+)$/gm,"<b>$1</b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g,"$1<i>$2</i>").replace(/^\s*[-*]\s+/gm,"• ").replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>");
 let hist=[];
 function bubble(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");d.textContent=text;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e9;return d}
 function resetChat(){$("#msgs").innerHTML="";hist=[];bubble("assistant",t("hello"));$("#msgs").dataset.fresh="1"}
@@ -325,8 +326,8 @@ Site features: interface in KZ/RU/EN with a light/dark theme button; translation
 Current settings: source ${S.src}, targets ${S.targets.join(",")}, style ${S.style}.
 [User message follows]`;
  const msgs=hist.map((m,i)=>i===hist.length-1?{role:"user",content:sys+"\n"+m.content}:m);
- try{const tx=await AI.text(msgs,({text})=>{out.textContent=text;$("#msgs").scrollTop=1e9});out.textContent=tx;hist.push({role:"assistant",content:tx})}
- catch(err){out.textContent=err?.code==="not_granted"?t("noAI"):t("err");hist.pop()}};
+ window.__waitEl=out;try{const tx=await AI.text(msgs,({text})=>{out.innerHTML=md(text);$("#msgs").scrollTop=1e9});out.innerHTML=md(tx);$("#msgs").scrollTop=1e9;hist.push({role:"assistant",content:tx})}
+ catch(err){out.textContent=err?.code==="not_granted"?t("noAI"):t("err");hist.pop()}finally{window.__waitEl=null}};
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 applyTheme();render();
