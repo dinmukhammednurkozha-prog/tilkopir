@@ -1,0 +1,9 @@
+{
+  "name": "tilkopir-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Тілкөпір сайтына арналған ЖИ сервері (Gemini)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
