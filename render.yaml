@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: tilkopir-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: echo "no build"
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://dinmukhammednurkozha-prog.github.io
