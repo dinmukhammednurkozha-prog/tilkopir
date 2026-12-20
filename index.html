@@ -24,12 +24,12 @@
     .result{text-align:center}.medal{font-size:48px}.breakdown{max-width:600px;margin:20px auto;text-align:left}.breakrow{margin:10px 0}.breakrow div:first-child{display:flex;justify-content:space-between;font-size:14px;font-weight:800}.bar{height:9px;background:#f3ece0;border-radius:99px;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px}
     h2.title{font-family:Georgia,serif;color:var(--navy)}
     @media(max-width:760px){
-      header{position:relative}
-      .bar{padding:10px 12px;flex-wrap:wrap}
-      .brand{width:100%;font-size:16px}
-      .brand b{width:32px;height:32px;margin-right:7px}
-      nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-      nav button{width:100%;padding:8px 4px;font-size:13px}
+      header{position:relative!important;display:block;width:100%;height:auto!important}
+      .bar{padding:9px 10px 10px;display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:8px!important}
+      .brand{width:100%!important;height:34px!important;display:flex!important;align-items:center!important;font-size:15px!important;line-height:34px!important}
+      .brand b{width:32px!important;height:32px!important;margin-right:7px!important;flex:0 0 32px!important}
+      nav{width:100%!important;height:40px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+      nav button{height:40px!important;width:100%!important;padding:0 3px!important;font-size:12px!important;line-height:38px!important;text-align:center!important;white-space:nowrap!important}
       main{padding:12px 12px 40px}
       .hero{padding:24px 20px;border-radius:18px}
       .hero h1{font-size:34px;line-height:1.08;margin:12px 0}
