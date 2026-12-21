@@ -11,4 +11,4 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: ALLOWED_ORIGINS
-        value: https://dinmukhammednurkozha-prog.github.io
+        value: https://dinmukhammednurkozha-prog.github.io,https://salidiana06-lgtm.github.io
